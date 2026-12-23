@@ -37,12 +37,27 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:44px;line-he
 <div class="wrap" style="padding-top:18px"><img class="photo" src="img/hero-dvn.jpg" alt="DVN Raih Kulit Idaman Mu, Ayana Beauty Consultant"><a class="cta" data-ads-wa-btn href="https://wa.me/6285194384640?text=Halo%20Kak%2C%20saya%20ingin%20kulit%20sehat.%20Mau%20konsultasi%20DVN%20dan%20NOVIA%20dulu.">Klik untuk Konsultasi dan Order</a><div class="chips"><span class="chip">BPOM DVN SD235042031</span><span class="chip">BPOM NOVIA TI233080251</span><span class="chip">Bisa COD</span><span class="chip">Segel QR Keaslian</span></div>
 <div class=kicker>Produk Utama</div><h2>Kenapa DVN?</h2>
 <p>Perawatan kulit tidak cukup dari luar. DVN adalah tablet kunyah praktis, tidak perlu diseduh, dengan formula 7 bahan pilihan untuk membantu memelihara kesehatan kulit Bunda.</p>
-<div class="grid">
-<div class="card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b98a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:10px"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z"/></svg><b>Kolagen Ikan Terhidrolisis + Collagen Tripeptide</b><p>Dua bentuk kolagen, bagian dari struktur kulit.</p></div>
-<div class="card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b98a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:10px"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3.5-3C15.5 5 14 6 12 6zM12 6V4"/></svg><b>Delima VIQUA® + Vitamin C</b><p>Antioksidan, vitamin C berperan dalam pembentukan kolagen tubuh.</p></div>
-<div class="card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b98a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:10px"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><b>L-Glutathione</b><p>Dikenal melalui perannya dalam sistem antioksidan tubuh.</p></div>
-<div class="card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b98a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:10px"><path d="M4 14c3-3 6-3 8 0s5 3 8 0M4 19c3-3 6-3 8 0s5 3 8 0M12 3v6M9 6l3 3 3-3"/></svg><b>Sodium Hyaluronate</b><p>Bentuk hyaluronic acid yang mampu mengikat air, mendukung kelembapan kulit.</p></div>
-</div>
+<div class="stage" id="stage">
+<div class="slide on"><img src="img/kolagen.png" alt="Kolagen ikan"><b>Kolagen Ikan + Tripeptide</b><p>Dua bentuk kolagen, bagian dari struktur kulit.</p></div>
+<div class="slide"><img src="img/delima.png" alt="Delima"><b>Delima VIQUA® + Vitamin C</b><p>Antioksidan, vitamin C berperan dalam pembentukan kolagen.</p></div>
+<div class="slide"><img src="img/glutathione.png" alt="L-Glutathione"><b>L-Glutathione</b><p>Antioksidan untuk membantu menjaga kulit dari radikal bebas.</p></div>
+<div class="slide"><img src="img/hyaluronate.png" alt="Sodium hyaluronate"><b>Sodium Hyaluronate</b><p>Membantu menjaga kelembapan kulit.</p></div>
+<div class="dots" id="dots"></div></div>
+<style>.stage{position:relative;text-align:center;background:radial-gradient(90% 90% at 50% 35%,#f9e4ec,#fff 75%);border:1px solid var(--line);border-radius:28px;padding:26px 20px 18px;margin:18px 0;overflow:hidden}
+.slide{position:absolute;inset:26px 20px 44px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.slide.on{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto}
+.slide img{width:min(300px,78%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(92,36,56,.18));animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.slide b{font-family:Fraunces,serif;font-size:21px;color:var(--deep);display:block;margin-top:8px}
+.slide p{color:var(--mut);margin:4px auto 0;max-width:400px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:#e3c3d0;padding:0;transition:all .4s;cursor:pointer}
+.dots button.on{width:26px;background:var(--rose)}</style>
+<script>(function(){var sl=document.querySelectorAll('#stage .slide'),dots=document.getElementById('dots'),i=0,t;
+sl.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Bahan '+(k+1));b.onclick=function(){go(k);restart()};dots.appendChild(b)});
+function go(k){sl[i].classList.remove('on');dots.children[i].classList.remove('on');i=k;sl[i].classList.add('on');dots.children[i].classList.add('on')}
+function restart(){clearInterval(t);t=setInterval(function(){go((i+1)%sl.length)},3200)}
+dots.children[0].classList.add('on');restart()})();</script>
 <div class="card"><b>Cara pakai DVN:</b> kunyah 1 tablet, 2 kali sehari. Satu botol isi 60 tablet kunyah, cukup sekitar 30 hari.</div>
 
 <div class=kicker>Pendamping Harian</div><h2>Lengkapi dengan NOVIA</h2>
