@@ -63,12 +63,25 @@ function next(){if(i>=0)ings[i].classList.remove('on');i=(i+1)%ings.length;cap.s
 setTimeout(function(){cap.querySelector('b').textContent=ings[i].dataset.t;cap.querySelector('p').textContent=ings[i].dataset.d;cap.style.opacity=1},420);
 ings[i].classList.add('on')}
 next();setInterval(next,3400)})();</script>
-<div class="card"><b>Cara pakai DVN:</b> kunyah 1 tablet, 2 kali sehari. Satu botol isi 60 tablet kunyah, cukup sekitar 30 hari.</div>
+<img class="photo" style="margin-top:26px" src="img/7-kandungan.jpg" alt="7 Kandungan aktif DVN"><div class="card" style="margin-top:18px"><b>Cara pakai DVN:</b> kunyah 1 tablet, 2 kali sehari. Satu botol isi 60 tablet kunyah, cukup sekitar 30 hari.</div>
 
 <a class="cta" data-ads-wa-btn href="https://wa.me/6285194384640?text=Halo%20Kak%2C%20saya%20ingin%20kulit%20sehat.%20Mau%20konsultasi%20DVN%20dulu.">Tanya Admin, Gratis dan Tidak Wajib Beli</a>
 
 <h2>Sering Ditanyakan</h2>
-<img class="photo" style="margin-top:34px" src="img/kenapa-dvn.jpg" alt="Kenapa pilih DVN"><img class="photo" style="margin-top:18px" src="img/tanda-terpercaya.jpg" alt="Tanda DVN terpercaya"><div class="faq"><b>Apakah terdaftar resmi?</b><p>DVN terdaftar BPOM SD235042031. Nomornya bisa dicek sendiri di cekbpom.pom.go.id, dan kemasan dilengkapi segel QR verifikasi.</p></div>
+<img class="photo" style="margin-top:34px" src="img/kenapa-dvn.jpg" alt="Kenapa pilih DVN"><img class="photo" style="margin-top:18px" src="img/tanda-terpercaya.jpg" alt="Tanda DVN terpercaya"><div class=kicker>Bukti Resmi</div><h2>Sertifikat DVN</h2>
+<div class="cert" id="cert">
+<img class="on" src="img/sertifikat-bpom.jpg" alt="Sertifikat BPOM DVN SD235042031">
+<img src="img/sertifikat-halal.jpg" alt="Sertifikat Halal DVN">
+<img src="img/uji-lab.jpg" alt="Hasil uji logam berat dan mikrobiologi DVN">
+<div class="dots" id="certdots"></div></div>
+<style>.cert{position:relative;margin:16px 0}.cert>img{width:100%;border-radius:24px;display:none;box-shadow:0 20px 40px -24px rgba(92,36,56,.35)}
+.cert>img.on{display:block;animation:certIn .8s ease}@keyframes certIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.cert .dots{display:flex;gap:7px;justify-content:center;margin-top:14px}.cert .dots button{width:8px;height:8px;border-radius:99px;border:0;background:#e3c3d0;padding:0;transition:all .4s;cursor:pointer}.cert .dots button.on{width:26px;background:var(--rose)}</style>
+<script>(function(){var im=document.querySelectorAll('#cert>img'),dots=document.getElementById('certdots'),i=0,t;
+im.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Sertifikat '+(k+1));b.onclick=function(){go(k);restart()};dots.appendChild(b)});
+function go(k){im[i].classList.remove('on');dots.children[i].classList.remove('on');i=k;im[i].classList.add('on');dots.children[i].classList.add('on')}
+function restart(){clearInterval(t);t=setInterval(function(){go((i+1)%im.length)},3600)}
+dots.children[0].classList.add('on');restart()})();</script><div class=kicker>Sering Ditanyakan</div><h2>FAQ</h2><div class="faq"><b>Apakah terdaftar resmi?</b><p>DVN terdaftar BPOM SD235042031. Nomornya bisa dicek sendiri di cekbpom.pom.go.id, dan kemasan dilengkapi segel QR verifikasi.</p></div>
 <div class="faq"><b>Harganya berapa?</b><p>Harga dan promo hari ini disampaikan admin di chat, sekalian dibantu pilihkan paket yang cocok. Konsultasi gratis, tidak wajib beli.</p></div>
 <div class="faq"><b>Bisa COD?</b><p>Bisa. Detail pembayaran dan pengiriman dijelaskan admin saat konsultasi.</p></div>
 <div class="faq"><b>Siapa yang tidak disarankan?</b><p>Anak-anak, wanita hamil, dan menyusui sebaiknya konsultasi dulu. Bila punya kondisi kesehatan khusus, konsultasikan dulu ke dokter.</p></div>
